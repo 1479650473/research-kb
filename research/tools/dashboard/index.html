@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科研知识库 · 运行与维护</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><header><div class="brand"><b class="mark" aria-hidden="true">研</b><strong>科研工作台</strong><span>research-kb</span></div>
+<div class="local">本机工作区</div></header>
+<main><div class="heading"><div><h1>运行与维护</h1><p id="stamp" role="status">正在读取本地注册表…</p></div><button id="refresh">刷新数据</button></div>
+<section id="metrics" aria-label="注册表概览"></section>
+<nav aria-label="面板视图"><button data-page="overview" aria-pressed="true">运行总览</button><button data-page="log" aria-pressed="false">实验台账</button><button data-page="backlog" aria-pressed="false">待核报告</button></nav>
+<div id="overview"><div class="grid"><section class="card"><h2>系统检查</h2><div id="checks"></div></section>
+<aside><section class="card"><h2>周检记录</h2><div id="weeks"></div></section>
+<section class="card"><h2>查询测试</h2><p>执行一次本地开工预检。</p><button id="probe">测试连接</button><p id="probeResult" role="status">本页尚未测试</p></section>
+<section class="card"><h2>维护计划</h2><div id="plan"></div></section></aside></div></div>
+<section id="log" class="card" hidden><h2>实验台账</h2><div class="filters"><input id="search" aria-label="搜索实验编号或标题" placeholder="搜索实验编号或标题">
+<select id="line" aria-label="研究线"><option value="">全部研究线</option></select>
+<select id="gap" aria-label="归档状态"><option value="">全部归档状态</option><option value="replay">缺复现记录</option><option value="identity">缺运行身份</option></select></div>
+<p id="found"></p><div id="experiments"></div></section>
+<section id="backlog" class="card" hidden><h2>待核报告</h2><p>按项目盘点规则，从报告文件名和标题提取实验编号，再与实时注册表核对。编号从高到低排列。</p><div id="pending"></div></section>
+</main></body></html>

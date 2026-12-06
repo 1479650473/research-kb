@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+output/
+.env
+.env.*
+research/NOW.md
+research/RESEARCH_INDEX.md
+research/context/
+research/knowledge/
+research/replay/INDEX.md

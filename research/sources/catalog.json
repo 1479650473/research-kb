@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "manifests": [
+    "research/sources/demo.json"
+  ],
+  "document_roots": [
+    "project/linglai/docs"
+  ]
+}

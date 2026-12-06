@@ -1,0 +1,98 @@
+claims:
+  - id: CLAIM-L1-001
+    line: L1
+    statement: "在测试口径下，模型 A 对基线有 +10pp 超额（fixture）"
+    level: statistical
+    status: conditional
+    conditions:
+      - "测试口径：fixture 引擎"
+      - "测试样本：fixture"
+    evidence:
+      experiments: ["EXP-001"]
+      documents: ["project/linglai/docs/demo.md"]
+      artifacts: []
+      components: ["COMP-MODEL-A"]
+    limitations:
+      - "fixture 结论，不可外推"
+    criticality: high
+    scope: {period: "2026", universe: "fixture", protocol: "fixture", mode: backtest}
+    depends_on_claims: []
+    related_issues: []
+    review: {last_reviewed: "2026-11-09", reviewed_by: lead, next_action: "等待更多证据"}
+    history: []
+    created_at: "2026-11-09"
+    updated_at: "2026-11-09"
+
+  - id: CLAIM-L1-002
+    line: L1
+    statement: "模型 A 的 +10pp 超额在 fixture 下可复现（下游结论）"
+    level: statistical
+    status: conditional
+    conditions:
+      - "依赖 CLAIM-L1-001 成立"
+    evidence:
+      experiments: []
+      documents: ["project/linglai/docs/demo2.md"]
+      artifacts: []
+      components: []
+    limitations:
+      - "fixture 下游结论"
+    criticality: medium
+    scope: {period: "2026", universe: "fixture", mode: backtest}
+    depends_on_claims: ["CLAIM-L1-001"]
+    related_issues: []
+    review: {last_reviewed: "2026-11-09", reviewed_by: lead, next_action: "复核上游"}
+    history: []
+    created_at: "2026-11-09"
+    updated_at: "2026-11-09"
+
+  - id: CLAIM-L1-003
+    line: L1
+    statement: "模型 B 在 fixture 下优于模型 A"
+    level: observation
+    status: invalid
+    conditions:
+      - "已作废"
+    evidence:
+      experiments: []
+      documents: ["project/linglai/docs/demo2.md"]
+      artifacts: []
+      components: []
+    counter_evidence:
+      experiments: []
+      documents: ["project/linglai/docs/demo2.md"]
+      notes: "fixture：口径错误，数字作废"
+    limitations:
+      - "禁止引用"
+    criticality: low
+    scope: {mode: backtest}
+    depends_on_claims: []
+    related_issues: ["ISSUE-001"]
+    review: {last_reviewed: "2026-11-09", reviewed_by: lead, next_action: "保持作废"}
+    history: []
+    created_at: "2026-11-09"
+    updated_at: "2026-11-09"
+
+  - id: CLAIM-L1-004
+    line: L1
+    statement: "模型 A 超额来自未来函数（旧结论）"
+    level: observation
+    status: superseded
+    conditions:
+      - "旧口径"
+    evidence:
+      experiments: []
+      documents: ["project/linglai/docs/demo.md"]
+      artifacts: []
+      components: []
+    limitations:
+      - "仅历史记录"
+    criticality: low
+    scope: {mode: backtest}
+    depends_on_claims: []
+    superseded_by: ["CLAIM-L1-002"]
+    related_issues: []
+    review: {last_reviewed: "2026-11-09", reviewed_by: lead, next_action: "保持历史"}
+    history: []
+    created_at: "2026-11-09"
+    updated_at: "2026-11-09"

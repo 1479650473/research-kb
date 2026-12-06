@@ -1,0 +1,29 @@
+baselines:
+  - id: BASE-A
+    name: 测试当前基线
+    line: L1
+    status: current
+    frozen_at: "2026-11-09"
+    components: [COMP-MODEL-A, COMP-ENGINE-A]
+    datasets: ["snap-1"]
+    protocols: [COMP-ENGINE-A]
+    model_artifacts: []
+    code: {scripts: ["project/linglai/docs/demo.md"]}
+    metrics:
+      values: {annual_pct: 10.0}
+      artifact: "project/linglai/docs/demo.md"
+    reproduction: {command: "python demo.py", verified_at: null}
+
+  - id: BASE-B
+    name: 测试冻结基线
+    line: L1
+    status: frozen
+    frozen_at: "2026-11-08"
+    components: [COMP-ENGINE-A]
+    datasets: []
+    protocols: []
+    model_artifacts: []
+    metrics:
+      values: {}
+      artifact: "project/linglai/docs/demo.md"
+    reproduction: {command: "python demo.py", verified_at: null}

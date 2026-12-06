@@ -1,0 +1,37 @@
+questions:
+  - id: Q-L1-001
+    line: L1
+    question: "fixture：模型 A 的超额能否在独立样本复现？"
+    status: open
+    decision_impact: high
+    cost: medium
+    priority: 1
+    blocked_by_claims: []
+    blocked_by_issues: []
+    evidence_gaps:
+      - "缺独立样本"
+    candidate_experiments: ["EXP-002"]
+    answered_by_claims: []
+    why_now: "fixture 用问题"
+    notes: ""
+    decision_steps:
+      - action: 核对样本记录
+        branches:
+          - {when: 独立性已核实, next_action: 预注册配对验证}
+          - {when: 暴露仍未知, next_action: 暂停确认性验证}
+
+  - id: Q-L1-002
+    line: L1
+    question: "fixture：下游结论是否可靠？"
+    status: blocked
+    decision_impact: medium
+    cost: low
+    priority: 2
+    blocked_by_claims: ["CLAIM-L1-001"]
+    blocked_by_issues: []
+    evidence_gaps:
+      - "上游待复核"
+    candidate_experiments: []
+    answered_by_claims: []
+    why_now: "fixture 用问题"
+    notes: ""

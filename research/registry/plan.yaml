@@ -1,0 +1,69 @@
+# 测试用计划（fixture）：2 阶段 / 4 任务
+schema_version: 1
+project: "fixture plan"
+updated_at: "2026-11-09"
+current_phase: "P1"
+north_star: "fixture"
+principles: ["fixture"]
+phases:
+  - id: "P0"
+    name: "已完成阶段"
+    status: "done"
+    goal: "fixture"
+    exit: ["fixture exit"]
+  - id: "P1"
+    name: "当前阶段"
+    status: "active"
+    goal: "fixture"
+    exit: ["fixture exit"]
+tasks:
+  - id: "T-P0-01"
+    phase: "P0"
+    title: "已完成任务"
+    status: "done"
+    priority: 1
+    deps: []
+    estimate: "S"
+    cost: "low"
+    owner: "lead"
+    acceptance: ["fixture 验收"]
+  - id: "T-P1-01"
+    phase: "P1"
+    title: "可立即开始的任务"
+    status: "todo"
+    priority: 1
+    deps: []
+    estimate: "M"
+    cost: "low"
+    owner: "lead"
+    acceptance: ["fixture 验收 A"]
+  - id: "T-P1-02"
+    phase: "P1"
+    title: "依赖前一任务"
+    status: "todo"
+    priority: 2
+    deps: ["T-P1-01"]
+    estimate: "S"
+    cost: "medium"
+    owner: "lead"
+    acceptance: ["fixture 验收 B"]
+  - id: "T-P1-03"
+    phase: "P1"
+    title: "被阻塞任务"
+    status: "blocked"
+    priority: 3
+    deps: []
+    estimate: "L"
+    cost: "high"
+    owner: "lead"
+    acceptance: ["fixture 验收 C"]
+    note: "fixture 阻塞原因"
+decisions:
+  - id: "D-001"
+    date: "2026-11-09"
+    decision: "fixture 决策"
+    reason: "fixture"
+log:
+  - date: "2026-11-09"
+    change: "fixture 创建"
+    by: "lead"

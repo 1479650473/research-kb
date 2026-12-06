@@ -1,0 +1,26 @@
+components:
+  - id: COMP-ENGINE-A
+    name: 测试引擎
+    kind: engine
+    status: active
+    description: "fixture 用回测引擎"
+    files: ["project/linglai/docs/demo.md"]
+    docs: ["project/linglai/docs/demo.md"]
+    change_sensitivity: [fee_model, execution_rules]
+
+  - id: COMP-MODEL-A
+    name: 测试模型
+    kind: model
+    status: active
+    description: "fixture 用选股模型"
+    depends_on: [COMP-ENGINE-A]
+    docs: ["project/linglai/docs/demo.md"]
+    change_sensitivity: [model_weights, features]
+
+  - id: COMP-DATA-A
+    name: 测试数据快照
+    kind: dataset
+    status: active
+    description: "fixture 用数据快照"
+    snapshot_ids: ["snap-1"]
+    docs: ["project/linglai/docs/demo2.md"]

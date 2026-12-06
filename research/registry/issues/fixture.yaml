@@ -1,0 +1,18 @@
+issues:
+  - id: ISSUE-001
+    type: evaluation_bug
+    severity: high
+    title: "fixture：模型 B 数字口径错误"
+    description: "fixture 用问题登记"
+    status: resolved
+    discovered_at: "2026-11-08"
+    affected_components: ["COMP-ENGINE-A"]
+    affected_experiments: ["EXP-001"]
+    affected_claims: ["CLAIM-L1-003"]
+    evidence: ["project/linglai/docs/demo2.md"]
+    required_action: targeted_revalidation
+    resolution:
+      date: "2026-11-09"
+      summary: "fixture：已修复并作废旧结论"
+      evidence: ["project/linglai/docs/demo2.md"]
+      revalidated_experiments: ["EXP-001"]
